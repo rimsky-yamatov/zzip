@@ -131,7 +131,13 @@ static void test_paths(void) {
     OK("\xE6\x97\xA5\xE6\x9C\xAC.txt");
     OK(".hidden");
     OK("a..b");
+#ifdef _WIN32
+    BAD("...");      /* names ending in a dot are not allowed on Windows */
+    BAD("a/b.");
+    BAD("a/b ");
+#else
     OK("...");
+#endif
     BAD("");
     BAD("/abs");
     BAD("trailing/");
